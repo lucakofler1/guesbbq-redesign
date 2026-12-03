@@ -56,7 +56,12 @@ h4{font-size:1.05rem;font-weight:700}
 .burger.open span:nth-child(2){opacity:0}
 .burger.open span:nth-child(3){top:12px;transform:rotate(-45deg)}
 
-/* Logo (Stempel-Look wie das Original) */
+/* Logo (Original-Logo; schwarzer Bildhintergrund wird per Blend-Mode ausgeblendet) */
+.logo-img{height:84px;width:auto;mix-blend-mode:screen;transition:height .35s,transform .4s}
+.logo:hover .logo-img{transform:scale(1.04)}
+.nav.scrolled .logo-img{height:62px}
+.footer .logo-img{height:110px;mix-blend-mode:screen}
+@media (max-width:600px){.logo-img{height:64px}}
 .logo-badge{display:inline-flex;flex-direction:column;align-items:center;border:2px solid var(--beige);border-radius:50%;width:92px;height:92px;justify-content:center;transform:rotate(-8deg);transition:transform .4s}
 .logo:hover .logo-badge{transform:rotate(0deg) scale(1.04)}
 .logo-main{white-space:nowrap;font-family:var(--hand);font-size:1.45rem;line-height:1;margin:2px 0}
