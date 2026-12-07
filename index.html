@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.webp">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
@@ -139,40 +139,29 @@
     <div>
       <p class="eyebrow reveal">Grillseminare</p>
       <h2 class="reveal">Werde zum <span class="fire">Grillmeister.</span></h2>
-      <p class="lead reveal">Sichere dir deinen Platz am Feuer – einfach Termin wählen und anmelden.</p>
+      <p class="lead reveal">Neue Termine sind in Planung – trag dich ein und wir melden uns, sobald sie feststehen.</p>
       <div class="dates" id="termine">
-        <div class="date reveal">
-          <div class="date-cal"><span>Apr</span><strong>17</strong></div>
-          <div><h4>Freitag, 17.04.2026</h4><p>Beginn 15:00 Uhr</p></div>
-          <span class="badge">Plätze frei</span>
-        </div>
-        <div class="date reveal">
-          <div class="date-cal"><span>Apr</span><strong>24</strong></div>
-          <div><h4>Freitag, 24.04.2026</h4><p>Beginn 15:00 Uhr</p></div>
-          <span class="badge">Plätze frei</span>
+        <div class="date date-soon reveal">
+          <div class="date-cal"><span>Bald</span><strong>🔥</strong></div>
+          <div><h4>Neue Termine – Coming soon</h4><p>Die nächsten Grillseminare werden in Kürze bekanntgegeben.</p></div>
+          <span class="badge badge-soon">Coming soon</span>
         </div>
       </div>
+
       <div class="voucher reveal">
         <span class="voucher-icon">🎁</span>
         <div><strong>Gutscheine</strong><p>Das perfekte Geschenk für Grillfans – auf Anfrage erhältlich.</p></div>
       </div>
     </div>
 
-    <form class="form reveal" data-subject="Anmeldung Grillseminar">
-      <h3>Anmeldung</h3>
+    <form class="form reveal" data-subject="Vormerkung Grillseminar">
+      <h3>Vormerken</h3>
       <div class="row">
         <label>Name*<input name="Name" required></label>
         <label>E-Mail*<input type="email" name="E-Mail" required></label>
       </div>
       <label>Telefonnummer*<input type="tel" name="Telefon" required></label>
       <div class="row">
-        <label>Teilnahme-Termin*
-          <select name="Termin" required>
-            <option value="">Termin wählen</option>
-            <option>Freitag 17.04.2026 – 15:00 Uhr</option>
-            <option>Freitag 24.04.2026 – 15:00 Uhr</option>
-          </select>
-        </label>
         <label>Personenanzahl*
           <select name="Personen" required>
             <option value="">Wähle eine Option</option>
@@ -182,7 +171,7 @@
         </label>
       </div>
       <label>Sonderanfragen<textarea name="Sonderanfragen" rows="3" placeholder="z. B. vegetarisch, Allergien, Gutschein …"></textarea></label>
-      <button class="btn btn-full" type="submit">Anmeldung senden</button>
+      <button class="btn btn-full" type="submit">Vormerken</button>
       <p class="form-note">* Pflichtfeld</p>
     </form>
   </div>
