@@ -237,3 +237,6 @@ h4{font-size:1.05rem;font-weight:700}
   .nav-links{height:100vh;height:100dvh;visibility:hidden}
   .nav-links.open{visibility:visible}
 }
+
+.trailer-center{text-align:center;max-width:760px}
+.trailer-center .lead{margin:0 auto}
