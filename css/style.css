@@ -242,3 +242,5 @@ h4{font-size:1.05rem;font-weight:700}
 .trailer-center .lead{margin:0 auto}
 
 .flame-img img{aspect-ratio:4/5;object-position:center 35%}
+
+.lounge-grid .wide{grid-column:span 2}
