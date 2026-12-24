@@ -10,6 +10,7 @@
 <style>
 :root{--black:#0b0908;--coal:#16110e;--beige:#f3e6d0;--orange:#ff7a1a;--red:#e8452c;--grad:linear-gradient(120deg,#e8452c,#ff8a2a);--line:rgba(243,230,208,.14)}
 *{box-sizing:border-box;margin:0;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%;background:var(--black);color:var(--beige);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px}
@@ -99,7 +100,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .card p{opacity:.85;margin:12px 0 22px}
 .big{display:grid;gap:12px}
 .big button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:var(--coal);font-weight:700;font-size:1.05rem;text-align:left;transition:background .2s,transform .2s}
-.big button small{display:block;font-weight:400;opacity:.7;font-size:.85rem}
+.big button small{display:block;font-weight:400;opacity:.7;font-size:.85rem;margin-top:2px}
+.big button>span:first-child{display:block}
 .big button:hover{background:var(--grad);transform:translateX(4px)}
 .plan{background:var(--coal);border:1px solid var(--line);border-radius:22px;padding:14px}
 .plan svg{display:block;width:100%;height:auto}
@@ -119,8 +121,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
       <h2>Almstadl <em>Faistenau</em></h2>
       <p>Wähle im Plan einen Bereich oder einen Standort – und schau dich um. Ziehen zum Umsehen, Mausrad zum Zoomen, auf die orangen Punkte klicken zum Weitergehen.</p>
       <div class="big">
-        <button data-zone="in">Innen – der Stadl<small>Tafel, Bar, Showküche &amp; Seminarraum</small><span>→</span></button>
-        <button data-zone="out">Außen – Terrasse &amp; Wiese<small>Grillterrasse, Glasfront, Deck &amp; Almwiese</small><span>→</span></button>
+        <button data-zone="in"><span>Innen – der Stadl<small>Tafel, Bar, Showküche &amp; Seminarraum</small></span><span>→</span></button>
+        <button data-zone="out"><span>Außen – Terrasse &amp; Wiese<small>Grillterrasse, Glasfront, Deck &amp; Almwiese</small></span><span>→</span></button>
       </div>
     </div>
   </div>
@@ -286,7 +288,7 @@ addEventListener('resize',resize); resize();
 /* Hotspots */
 const hsLayer=$('hs'); let hsEls=[];
 function hotPos(h){
-  const ang=(h.u-.5)*state.arc, y=(.5-h.v)*state.hgt;
+  const ang=(h.u-.5)*state.arc, y=(.5-Math.min(h.v,.62))*state.hgt;
   return new THREE.Vector3(Math.sin(ang)*R,y,-Math.cos(ang)*R);
 }
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
