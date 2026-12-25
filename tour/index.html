@@ -139,7 +139,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <div class="help" id="help" hidden><div>
   <h3>So funktioniert der Rundgang</h3>
   <ul>
-    <li><b>Umsehen:</b> Bild mit Maus oder Finger ziehen.</li>
+    <li><b>Umsehen:</b> Bild mit Maus oder Finger ziehen – du kannst dich weit nach links und rechts drehen.</li>
     <li><b>Zoomen:</b> Mausrad oder mit zwei Fingern.</li>
     <li><b>Weitergehen:</b> auf die orangen Punkte klicken.</li>
     <li><b>Innen / Außen:</b> oben umschalten.</li>
@@ -236,15 +236,34 @@ function tex(v){
   if(!cache[v.id]) cache[v.id]=new Promise(res=>loader.load(v.img,t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();res(t)},undefined,()=>res(null)));
   return cache[v.id];
 }
+const EXT=.6; // zusätzlicher Rundum-Anteil links und rechts (je 60 % der Bildbreite)
+function extendImage(img){ // Bild seitlich weich fortsetzen, Mitte bleibt in voller Auflösung
+  const w=img.width,h=img.height,e=Math.round(w*EXT),W=Math.min(8192,w+2*e);
+  const c=document.createElement('canvas'); c.width=W; c.height=h; const x=c.getContext('2d');
+  const s=document.createElement('canvas'); s.width=24; s.height=Math.max(8,Math.round(h/40)); const sx=s.getContext('2d');
+  sx.imageSmoothingQuality='high';
+  const strip=(sx0,dx)=>{ sx.clearRect(0,0,s.width,s.height); sx.drawImage(img,sx0,0,w*.14,h,0,0,s.width,s.height); x.imageSmoothingQuality='high'; x.drawImage(s,dx,0,e+4,h); };
+  strip(0,0); strip(w*.86,W-e-4);
+  const sh=(x0,x1,a0,a1)=>{const g=x.createLinearGradient(x0,0,x1,0); g.addColorStop(0,`rgba(11,9,8,${a0})`); g.addColorStop(1,`rgba(11,9,8,${a1})`); x.fillStyle=g; x.fillRect(Math.min(x0,x1),0,Math.abs(x1-x0),h);};
+  sh(0,e,.9,.15); sh(W,W-e,.9,.15);
+  const f=Math.round(w*.05), m=document.createElement('canvas'); m.width=w; m.height=h; const mx=m.getContext('2d');
+  mx.drawImage(img,0,0); mx.globalCompositeOperation='destination-in';
+  const g=mx.createLinearGradient(0,0,w,0); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(f/w,'#000'); g.addColorStop(1-f/w,'#000'); g.addColorStop(1,'rgba(0,0,0,0)');
+  mx.fillStyle=g; mx.fillRect(0,0,w,h);
+  x.drawImage(m,e,0);
+  return {canvas:c,frac:w/W};
+}
 function build(t){
-  const asp=t.image.width/t.image.height;
-  const arc=Math.min(2.3,Math.max(1.1,asp*1.25));          // Bogen in rad
+  const img=t.image, asp=img.width/img.height;
+  const arc=Math.min(2.3,Math.max(1.1,asp*1.25));          // Bogen des Fotos in rad
   const hgt=R*arc/asp;
-  const g=new THREE.CylinderGeometry(R,R,hgt,96,1,true,Math.PI-arc/2,arc);
+  const ex=extendImage(img), tarc=Math.min(Math.PI*1.9,arc/ex.frac);
+  const tx=new THREE.CanvasTexture(ex.canvas); tx.encoding=THREE.sRGBEncoding; tx.anisotropy=renderer.capabilities.getMaxAnisotropy(); tx.minFilter=THREE.LinearMipmapLinearFilter; tx.generateMipmaps=true;
+  const g=new THREE.CylinderGeometry(R,R,hgt,160,1,true,Math.PI-tarc/2,tarc);
   g.scale(-1,1,1);
-  const mat=new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,transparent:true,opacity:1});
+  const mat=new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide,transparent:true,opacity:1});
   const m=new THREE.Mesh(g,mat);
-  state.arc=arc; state.hgt=hgt;
+  state.arc=arc; state.tarc=tarc; state.hgt=hgt; state.tex=img;
   return m;
 }
 function fitFov(){ // so weit zoomen, dass das Bild den Schirm füllt
@@ -255,7 +274,7 @@ function fitFov(){ // so weit zoomen, dass das Bild den Schirm füllt
 }
 function limits(){
   const vf=state.tFov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*cam.aspect);
-  return {y:Math.max(0,(state.arc-hf)/2*.98), p:Math.max(0,(2*Math.atan(state.hgt/2/R)-vf)/2*.98)};
+  return {y:Math.max(0,((state.tarc||state.arc)-hf)/2*.96), py:Math.max(0,(state.arc-hf)/2), p:Math.max(0,(2*Math.atan(state.hgt/2/R)-vf)/2*.98)};
 }
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 let busy=false;
@@ -265,7 +284,7 @@ async function go(id,fromHot){
   const t=await tex(v);
   if(!t){ busy=false; return; }
   if(mesh){
-    if(fromHot){ state.tFov=Math.max(state.tFov*.62,20); }   // „hineingehen“
+    if(fromHot){ state.tFov=Math.max(state.tFov*.62,minFov()); }   // „hineingehen“
     $('fade').style.opacity=1;
     await new Promise(r=>setTimeout(r,380));
     scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose();
@@ -322,7 +341,8 @@ stage.addEventListener('pointermove',e=>{
   state.tPitch=Math.max(-l.p,Math.min(l.p,drag.pitch+(e.clientY-drag.y)*k));
 });
 ['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,()=>{drag=null;stage.classList.remove('drag')}));
-function zoomBy(f){ state.tFov=Math.max(22,Math.min(fitFov(),state.tFov*f)); const l=limits(); state.tYaw=Math.max(-l.y,Math.min(l.y,state.tYaw)); state.tPitch=Math.max(-l.p,Math.min(l.p,state.tPitch)); }
+function minFov(){ const px=state.tex?state.tex.height:1000; const v=2*Math.atan(state.hgt/2/R)*180/Math.PI; return Math.max(18,v*innerHeight/(px*1.35)); }
+function zoomBy(f){ state.tFov=Math.max(minFov(),Math.min(fitFov(),state.tFov*f)); const l=limits(); state.tYaw=Math.max(-l.y,Math.min(l.y,state.tYaw)); state.tPitch=Math.max(-l.p,Math.min(l.p,state.tPitch)); }
 stage.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY>0?1.08:.92);idle=0;},{passive:false});
 stage.addEventListener('touchstart',e=>{if(e.touches.length===2){drag=null;pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}},{passive:true});
 stage.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);zoomBy(pinch/d);pinch=d;}},{passive:true});
@@ -338,7 +358,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000); last=now; idle+=dt;
   if(state.cur&&!drag&&!reduce&&idle>3){ // sanftes Schwenken
-    const l=limits(); state.tYaw=Math.sin(now/5200)*l.y*.85;
+    const l=limits(); state.tYaw=Math.sin(now/5200)*Math.min(l.y,l.py+.12)*.85;
   }
   if(state.auto&&state.cur&&!busy){ autoT+=dt; if(autoT>7){ autoT=0; const z=V; const i=z.indexOf(state.cur); go(z[(i+1)%z.length].id,true);} }
   const k=1-Math.pow(.0008,dt);
