@@ -275,7 +275,7 @@ function fitFov(){ // so weit zoomen, dass das Bild den Schirm füllt
 function limits(){
   const vf=state.tFov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*cam.aspect);
   const py=Math.max(0,(state.arc-hf)/2);
-  return {y:Math.min(Math.max(0,((state.tarc||state.arc)-hf)/2*.96), py+hf*.38), py, p:Math.max(0,(2*Math.atan(state.hgt/2/R)-vf)/2*.98)};
+  return {y:py*.98, py, p:Math.max(0,(2*Math.atan(state.hgt/2/R)-vf)/2*.98)};
 }
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 let busy=false;
