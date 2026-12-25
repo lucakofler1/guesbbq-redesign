@@ -139,7 +139,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <div class="help" id="help" hidden><div>
   <h3>So funktioniert der Rundgang</h3>
   <ul>
-    <li><b>Umsehen:</b> Bild mit Maus oder Finger ziehen – du kannst dich weit nach links und rechts drehen.</li>
+    <li><b>Umsehen:</b> Bild mit Maus oder Finger ziehen.</li>
     <li><b>Zoomen:</b> Mausrad oder mit zwei Fingern.</li>
     <li><b>Weitergehen:</b> auf die orangen Punkte klicken.</li>
     <li><b>Innen / Außen:</b> oben umschalten.</li>
@@ -359,7 +359,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000); last=now; idle+=dt;
   if(state.cur&&!drag&&!reduce&&idle>3){ // sanftes Schwenken
-    const l=limits(); state.tYaw=Math.sin(now/5200)*Math.min(l.y,l.py+.12)*.85;
+    const l=limits(); state.tYaw=Math.sin(now/5200)*l.y*.85;
   }
   if(state.auto&&state.cur&&!busy){ autoT+=dt; if(autoT>7){ autoT=0; const z=V; const i=z.indexOf(state.cur); go(z[(i+1)%z.length].id,true);} }
   const k=1-Math.pow(.0008,dt);

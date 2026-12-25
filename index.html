@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo.webp">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 
@@ -89,6 +89,146 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- ================= VOM TIER ZUM TELLER (Explosionsansicht) ================= -->
+<section class="section section-dark" id="sorten">
+<style>
+#sorten .head{text-align:center;max-width:720px;margin:0 auto 34px}
+#sorten .head h2{font-size:clamp(2.6rem,6vw,4.4rem)}
+.cut-icons{display:flex;justify-content:center;gap:clamp(12px,3vw,36px);flex-wrap:wrap;margin-bottom:10px}
+.cut-btn{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;color:var(--beige);cursor:pointer;font-family:var(--head);font-size:1.45rem;letter-spacing:.05em}
+.cut-btn .ring{width:clamp(88px,11vw,124px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--coal-2);border:2px solid var(--line);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,border-color .3s,box-shadow .3s}
+.cut-btn svg{width:62%;height:62%;color:var(--beige);transition:color .3s}
+.cut-btn:hover .ring{transform:translateY(-4px) scale(1.05);border-color:var(--ember-2)}
+.cut-btn[aria-pressed=true] .ring{background:var(--grad);border-color:transparent;box-shadow:0 14px 40px -10px rgba(226,69,43,.8);transform:scale(1.08)}
+.cut-btn[aria-pressed=true] svg{color:#fff}
+.cut-btn:focus-visible .ring{outline:3px solid var(--ember-2);outline-offset:4px}
+.cut-stage{position:relative;height:clamp(560px,62vw,720px);max-width:1200px;margin:0 auto}
+.cut-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cut-lines line{stroke:var(--ember-2);stroke-width:1.5;stroke-dasharray:5 6;opacity:.75}
+.cut-core{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,138,61,.28),rgba(226,69,43,.08) 60%,transparent 70%);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.cut-core svg{width:56%;height:56%;color:var(--beige)}
+.cut-core span{position:absolute;bottom:-18px;font-family:var(--hand);font-size:1.7rem;color:var(--ember-2);white-space:nowrap}
+.cut-stage.idle .cut-core{opacity:.35;transform:scale(.8)}
+.cut-hint{position:absolute;left:0;right:0;top:calc(50% + 110px);text-align:center;color:var(--beige-dim);transition:opacity .3s}
+.cut-stage:not(.idle) .cut-hint{opacity:0}
+.cut-card{position:absolute;left:50%;top:50%;width:clamp(170px,19vw,240px);margin:0;border-radius:16px;overflow:hidden;background:var(--coal-2);border:1px solid var(--line);box-shadow:0 24px 50px -18px rgba(0,0,0,.8);transform:translate(-50%,-50%) scale(.15) rotate(0deg);opacity:0;transition:transform .7s cubic-bezier(.2,1.25,.35,1),opacity .35s;cursor:zoom-in}
+.cut-card img,.cut-card .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.cut-card .ph{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#1e1815 0 14px,#231c18 14px 28px);color:var(--beige-dim);font-size:.8rem;text-align:center}
+.cut-card .ph svg{width:42%;opacity:.35;display:block;margin:0 auto 4px}
+.cut-card figcaption{padding:9px 12px 10px;font-weight:700;font-size:.95rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cut-card figcaption small{font-weight:400;font-size:.72rem;color:var(--ember-2);white-space:nowrap}
+.cut-card.on{opacity:1}
+.cut-card:hover{z-index:3}
+.cut-note{text-align:center;color:var(--beige-dim);font-size:.85rem;margin-top:8px}
+@media (max-width:760px){
+  .cut-stage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:150px}
+  .cut-lines{display:none}
+  .cut-core{top:0;margin-top:0;width:130px;height:130px;margin-left:-65px}
+  .cut-hint{top:150px;position:relative;grid-column:1/-1}
+  .cut-card{position:relative;left:auto;top:auto;width:auto;transform:scale(.6);transition:transform .5s cubic-bezier(.2,1.25,.35,1),opacity .3s}
+  .cut-card.on{transform:none}
+  .cut-card:not(.on){display:none}
+}
+@media (prefers-reduced-motion:reduce){.cut-card,.cut-core,.cut-btn .ring{transition:none}}
+</style>
+  <div class="container">
+    <div class="head">
+      <p class="eyebrow reveal">Vom Tier zum Teller</p>
+      <h2 class="reveal">Was kommt <span class="fire">auf den Grill?</span></h2>
+      <p class="lead reveal" style="margin:10px auto 0">Tippe auf eine Sorte – und sieh, was wir daraus machen.</p>
+    </div>
+    <div class="cut-icons" role="group" aria-label="Sorte wählen">
+      <button class="cut-btn" data-k="huhn" aria-pressed="false"><span class="ring"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14c-1-4 2-7 4-5 1-3 5-3 5 0 2-2 5 0 4 3"/><path d="M22 20c-5 1-8 5-7 9l-5 2 6 1c1 9 8 16 18 16 9 0 16-6 17-15 3-1 5-4 4-8-3 1-6 1-8 3-3-6-9-10-15-9-4-4-9-3-10 1z"/><circle cx="24" cy="24" r="1.2" fill="currentColor"/><path d="M14 30c0 2 1 4 3 4"/><path d="M30 48l-2 8m10-8 2 8m-14 0h6m6 0h6"/><path d="M33 34c4 3 9 3 12 0"/></svg></span>Huhn</button>
+      <button class="cut-btn" data-k="rind" aria-pressed="false"><span class="ring"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 18c-6 0-10-4-11-9 4 2 8 3 12 2M46 18c6 0 10-4 11-9-4 2-8 3-12 2"/><path d="M18 18c-5 0-9 3-10 7 4 1 7 0 9-2M46 18c5 0 9 3 10 7-4 1-7 0-9-2"/><path d="M19 16c4-3 8-4 13-4s9 1 13 4c2 8 2 16-1 23H20c-3-7-3-15-1-23z"/><path d="M20 39c-1 8 5 14 12 14s13-6 12-14"/><ellipse cx="32" cy="45" rx="9" ry="5"/><circle cx="28" cy="45" r="1.3" fill="currentColor"/><circle cx="36" cy="45" r="1.3" fill="currentColor"/><circle cx="25" cy="27" r="1.4" fill="currentColor"/><circle cx="39" cy="27" r="1.4" fill="currentColor"/></svg></span>Rind</button>
+      <button class="cut-btn" data-k="schwein" aria-pressed="false"><span class="ring"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 22 11 9l14 7M47 22l6-13-14 7"/><circle cx="32" cy="34" r="19"/><ellipse cx="32" cy="40" rx="9" ry="6.5"/><circle cx="29" cy="40" r="1.6" fill="currentColor"/><circle cx="35" cy="40" r="1.6" fill="currentColor"/><circle cx="24" cy="29" r="1.5" fill="currentColor"/><circle cx="40" cy="29" r="1.5" fill="currentColor"/></svg></span>Schwein</button>
+      <button class="cut-btn" data-k="veggie" aria-pressed="false"><span class="ring"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 52 34 22c3-4 9-4 11 0s0 8-4 10L14 52z"/><path d="M26 34l4 3m-9 4 4 3m8-15 4 3"/><path d="M42 20c0-6 4-10 9-11-1 5-4 8-8 9 5-2 10 0 12 4-5 1-9 0-11-2"/><path d="M44 56c-6 0-9-5-7-10 2-4 7-5 11-3 4-2 9 0 10 4 1 6-5 9-9 9z"/><path d="M48 43c0-3 2-6 5-7"/></svg></span>Gemüse</button>
+    </div>
+    <div class="cut-stage idle" id="cutStage">
+      <svg class="cut-lines" id="cutLines" aria-hidden="true"></svg>
+      <div class="cut-core" id="cutCore" aria-live="polite"></div>
+      <p class="cut-hint">↑ Wähle oben eine Sorte</p>
+    </div>
+    <p class="cut-note">Testversion · Felder mit „Foto folgt“ sind Platzhalter</p>
+  </div>
+<script>
+{
+const IMG='img/gallery/';
+const ICON=k=>document.querySelector(`.cut-btn[data-k="${k}"] svg`).outerHTML;
+const CUTS={
+  huhn:{n:'Huhn',items:[
+    {t:'Chicken Wings'},
+    {t:'Hühnerkeulen',img:'haendlhaxerl.jpg',s:'Händlhaxerl'},
+    {t:'Hühnerspieße',img:'spiesse.jpg'},
+    {t:'Hühnerbrust'}]},
+  rind:{n:'Rind',items:[
+    {t:'Brisket',s:'Low & Slow'},
+    {t:'Steaks',s:'Rib-Eye & Co.'},
+    {t:'Short Ribs'},
+    {t:'Burger'}]},
+  schwein:{n:'Schwein',items:[
+    {t:'Ripperl',s:'Spareribs'},
+    {t:'Spieße',img:'spiesse-kugelgrill.jpg'},
+    {t:'Pulled Pork'},
+    {t:'Schweinebauch'}]},
+  veggie:{n:'Gemüse',items:[
+    {t:'Gefüllte Avocado',img:'avocado.jpg'},
+    {t:'Grillgemüse',img:'plancha.jpg',s:'von der Plancha'},
+    {t:'Gemüse-Buffet',img:'buffet.jpg'}]}
+};
+const stage=document.getElementById('cutStage'), core=document.getElementById('cutCore'), lines=document.getElementById('cutLines');
+const btns=[...document.querySelectorAll('.cut-btn')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=null, cards=[];
+function layout(){
+  if(!cards.length) return;
+  const W=stage.clientWidth,H=stage.clientHeight,cx=W/2,cy=H/2,n=cards.length;
+  const mobile=innerWidth<=760;
+  lines.innerHTML='';
+  cards.forEach((c,i)=>{
+    if(mobile){ c.style.transform=''; return; }
+    const cw=c.offsetWidth,ch=c.offsetHeight;
+    const rx=Math.max(160,W/2-cw/2-10), ry=Math.max(150,H/2-ch/2-10);
+    const a=(-90+ (360/n)*i + (n%2?0:45))*Math.PI/180;
+    const x=Math.cos(a)*rx, y=Math.sin(a)*ry, rot=((i%2?1:-1)*(2+i%3));
+    c.style.transform=c.classList.contains('on')?`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) rotate(${rot}deg)`:'translate(-50%,-50%) scale(.15)';
+    if(c.classList.contains('on')){
+      const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+      l.setAttribute('x1',cx+Math.cos(a)*90);l.setAttribute('y1',cy+Math.sin(a)*90);
+      l.setAttribute('x2',cx+x*.78);l.setAttribute('y2',cy+y*.78);
+      lines.appendChild(l);
+    }
+  });
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(k){
+  // altes einklappen
+  cards.forEach(c=>{c.classList.remove('on');});
+  lines.innerHTML=''; layout();
+  const old=cards; setTimeout(()=>old.forEach(c=>c.remove()),reduce?0:350);
+  cards=[];
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  if(cur===k){ cur=null; stage.classList.add('idle'); core.innerHTML=''; return; }
+  cur=k; stage.classList.remove('idle');
+  const d=CUTS[k];
+  core.innerHTML=ICON(k)+`<span>${esc(d.n)}</span>`;
+  core.style.transform='scale(.6)'; requestAnimationFrame(()=>core.style.transform='');
+  setTimeout(()=>{
+    cards=d.items.map(it=>{
+      const f=document.createElement('figure'); f.className='cut-card';
+      f.innerHTML=(it.img?`<img src="${IMG+esc(it.img)}" alt="${esc(it.t)}" loading="lazy">`:`<div class="ph"><div>${ICON(k)}Foto folgt</div></div>`)+`<figcaption>${esc(it.t)}${it.s?`<small>${esc(it.s)}</small>`:''}</figcaption>`;
+      if(it.img) f.addEventListener('click',()=>{ const lb=document.getElementById('lightbox'), li=lb&&lb.querySelector('img'); if(li){ li.src=IMG+it.img; li.alt=it.t; lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); } });
+      stage.appendChild(f); return f;
+    });
+    layout();
+    cards.forEach((c,i)=>setTimeout(()=>{c.classList.add('on'); layout();}, reduce?0:60+i*90));
+  }, reduce?0:(old.length?320:0));
+}
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+addEventListener('resize',layout);
+}
+</script>
 </section>
 
 <!-- ================= TRAILER ================= -->
