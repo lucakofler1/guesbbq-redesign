@@ -245,8 +245,8 @@ function extendImage(img){ // Bild seitlich weich fortsetzen, Mitte bleibt in vo
   const strip=(sx0,dx)=>{ sx.clearRect(0,0,s.width,s.height); sx.drawImage(img,sx0,0,w*.14,h,0,0,s.width,s.height); x.imageSmoothingQuality='high'; x.drawImage(s,dx,0,e+4,h); };
   strip(0,0); strip(w*.86,W-e-4);
   const sh=(x0,x1,a0,a1)=>{const g=x.createLinearGradient(x0,0,x1,0); g.addColorStop(0,`rgba(11,9,8,${a0})`); g.addColorStop(1,`rgba(11,9,8,${a1})`); x.fillStyle=g; x.fillRect(Math.min(x0,x1),0,Math.abs(x1-x0),h);};
-  sh(0,e,.9,.15); sh(W,W-e,.9,.15);
-  const f=Math.round(w*.05), m=document.createElement('canvas'); m.width=w; m.height=h; const mx=m.getContext('2d');
+  sh(0,e,.8,0); sh(W,W-e,.8,0);
+  const f=Math.round(w*.09), m=document.createElement('canvas'); m.width=w; m.height=h; const mx=m.getContext('2d');
   mx.drawImage(img,0,0); mx.globalCompositeOperation='destination-in';
   const g=mx.createLinearGradient(0,0,w,0); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(f/w,'#000'); g.addColorStop(1-f/w,'#000'); g.addColorStop(1,'rgba(0,0,0,0)');
   mx.fillStyle=g; mx.fillRect(0,0,w,h);
@@ -274,7 +274,8 @@ function fitFov(){ // so weit zoomen, dass das Bild den Schirm füllt
 }
 function limits(){
   const vf=state.tFov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*cam.aspect);
-  return {y:Math.max(0,((state.tarc||state.arc)-hf)/2*.96), py:Math.max(0,(state.arc-hf)/2), p:Math.max(0,(2*Math.atan(state.hgt/2/R)-vf)/2*.98)};
+  const py=Math.max(0,(state.arc-hf)/2);
+  return {y:Math.min(Math.max(0,((state.tarc||state.arc)-hf)/2*.96), py+hf*.38), py, p:Math.max(0,(2*Math.atan(state.hgt/2/R)-vf)/2*.98)};
 }
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 let busy=false;
